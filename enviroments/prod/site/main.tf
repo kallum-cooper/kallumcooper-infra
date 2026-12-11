@@ -30,9 +30,13 @@ module "cdn" {
 }
 
 module "site_visit_counter" {
-  source = "git::https://github.com/kallum-cooper/terraform-modules.git//modules/site-visit-counter?ref=main"
+  source = "git::https://github.com/kallum-cooper/terraform-modules.git//modules/site-visit-counter?ref=205f9161f5bc0cbe4bd9e68877179d0522754ee1"
 
   name = "kallumcooper-site"
+  throttling = {
+    rate_limit  = 2
+    burst_limit = 5
+  }
   allowed_origins = [
     "https://kallumcooper.co.uk",
     "https://www.kallumcooper.co.uk",
